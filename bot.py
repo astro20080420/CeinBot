@@ -54,3 +54,19 @@ if __name__ == '__main__':
         app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
         
         app.run_polling()
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+# Render uchun yolg'onchi server
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Caine is alive!")
+
+def run_fake_server():
+    server = HTTPServer(('0.0.0.0', 10000), Handler)
+    server.serve_forever()
+
+# Botni ishga tushirishdan oldin serverni alohida oqimda yoqamiz
+threading.Thread(target=run_fake_server, daemon=True).start()
